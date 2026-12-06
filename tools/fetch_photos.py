@@ -5,7 +5,8 @@ import json, os, time, urllib.parse, urllib.request
 UA = "euroheritage-photo-fetcher/1.0 (https://github.com/ma-jin-kun/euroheritage; educational site)"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 items = json.load(open(os.path.join(ROOT, "photos", "list.json"), encoding="utf-8"))
-got = fail = 0
+got = 0
+failed = []
 for it in items:
     dest = os.path.join(ROOT, it["path"])
     if os.path.exists(dest) and os.path.getsize(dest) > 1000:
@@ -26,6 +27,8 @@ for it in items:
             print("retry", it["file"], e)
             time.sleep(5 * (attempt + 1))
     else:
-        fail += 1
+        failed.append(it["file"])
     time.sleep(1)
-print(f"downloaded {got}, failed {fail}")
+print(f"downloaded {got}, failed {len(failed)}")
+for f in failed:
+    print("  failed:", f)
