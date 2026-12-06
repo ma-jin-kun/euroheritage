@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ヨーロッパの世界遺産と世界ジオパーク</title>
+<style>
+/* VOICE: 高校生が自分で探して読む、落ち着いた学習教材。シリーズ（euro1989）と同じ紙と墨の調子。
+   IDEA: 旅の前に広げる地図帳と索引。地図の点と一覧の行がいつも対応している。
+   PICTURE: ヨーロッパの白地図に、世界遺産（丸）とジオパーク（ひし形）の点。
+   COLOUR and TYPE: 墨の帯、紙色の地、文化=朱、自然=緑青、複合=山吹、ジオパーク=藍。見出しは明朝、本文はゴシック。
+   LAYOUT: 左に検索と一覧、右に地図。狭い画面では地図が上、一覧が下。 */
+:root{--ink:#1f2226;--ink2:#3a3f46;--muted:#5f656e;--paper:#f6f3ec;--card:#fffdf9;--line:#ddd5c6;--line2:#ebe5d9;--accent:#c8372d;--accent-d:#9e261e;--sea:#dde9ef;--land:#fffdf8;--out:#e6e0d4;--cC:#c8372d;--cN:#1a9e8f;--cM:#d98a1c;--cG:#2f6fb1;--hd:52px;--r:10px;
+--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;--serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#ece7dd;--ink2:#d3ccbf;--muted:#a9a296;--paper:#17191c;--card:#202328;--line:#3b3f46;--line2:#2c3036;--accent:#ff6b5e;--accent-d:#ff8b80;--sea:#1c2a33;--land:#2f3338;--out:#24272b;--cC:#ff6b5e;--cN:#3cc4b2;--cM:#f2b64a;--cG:#6aa8f0;color-scheme:dark}}
+:root[data-theme=dark]{--ink:#ece7dd;--ink2:#d3ccbf;--muted:#a9a296;--paper:#17191c;--card:#202328;--line:#3b3f46;--line2:#2c3036;--accent:#ff6b5e;--accent-d:#ff8b80;--sea:#1c2a33;--land:#2f3338;--out:#24272b;--cC:#ff6b5e;--cN:#3cc4b2;--cM:#f2b64a;--cG:#6aa8f0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent-d)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3;letter-spacing:.02em;text-wrap:balance}
+:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.muted{color:var(--muted)}.small{font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#hd{position:sticky;top:0;z-index:50;height:var(--hd);background:#1f2226;color:#f4efe6;display:flex;align-items:center;gap:14px;padding:0 14px}
+#hd .logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:inherit;white-space:nowrap;flex:none}
+#hd .logo b{font-family:var(--serif);font-size:21px;color:#ff6b5e}
+#hd .logo span{font-family:var(--serif);font-size:15px}
+#nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;height:100%;align-items:center}
+#nav::-webkit-scrollbar{display:none}
+#nav a{flex:none;color:#d9d2c5;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;white-space:nowrap}
+#nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+#nav a.on{background:#f4efe6;color:#1f2226;font-weight:700}
+@media (max-width:700px){#hd .logo span{display:none}}
+main{max-width:1400px;margin:0 auto;padding:14px 18px 60px}
+.view{display:none}.view.on{display:block}
+.proto{font-size:13px;color:var(--muted);margin:0 0 8px}
+</style>
+<header id="hd">
+  <a class="logo" href="#top"><b>ヨーロッパ</b><span>世界遺産と世界ジオパーク</span></a>
+  <nav id="nav" aria-label="画面">
+    <a href="#top">トップ</a><a href="#search">さがす</a><a href="#about">世界遺産と世界ジオパーク</a><a href="#countries">国別</a><a href="#themes">テーマ別コース</a><a href="#glossary">用語集</a><a href="#sources">出典</a>
+  </nav>
+</header>
+<main>
+
+<style>
+.s-wrap{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:16px;align-items:start}
+.s-side{display:flex;flex-direction:column;gap:10px}
+.qrow{display:flex;gap:8px;align-items:center}
+#q{flex:1;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px}
+#cnt{font-size:14px;color:var(--muted);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.ch{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;line-height:1.3;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.ch:hover{border-color:var(--ink2)}
+.ch[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ch .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ch .dia{width:9px;height:9px;transform:rotate(45deg);flex:none;background:var(--cG)}
+.ch small{opacity:.75;font-size:12px}
+.flt{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:4px 12px}
+.flt summary{cursor:pointer;font-weight:700;padding:8px 0;font-size:15px}
+.fg{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 10px;align-items:center;padding:4px 0 10px}
+.fg label,.fg .lb{font-size:13px;color:var(--muted)}
+.fg select{height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 8px;width:100%}
+.crit .ch{min-width:44px;justify-content:center;padding:6px 8px}
+.note{font-size:13px;color:var(--muted)}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lhead select{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 8px}
+#reset{border:0;background:none;color:var(--accent-d);text-decoration:underline;font-size:14px;padding:6px}
+#list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#list .gh{font-family:var(--serif);font-weight:700;font-size:15px;padding:8px 2px 0;display:flex;gap:8px;align-items:center}
+.it{width:100%;text-align:left;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;display:grid;grid-template-columns:14px minmax(0,1fr);gap:4px 10px}
+.it:hover,.it.hi{border-color:var(--ink2)}
+.it .mk{margin-top:7px}
+.it b{font-weight:700;font-size:15px;line-height:1.45}
+.it .sm{grid-column:2;font-size:13px;line-height:1.55;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it .sub{grid-column:2;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
+.mk{width:12px;height:12px;border-radius:50%;display:inline-block}
+.mk.g{border-radius:1px;transform:rotate(45deg) scale(.85)}
+.mk.dim{opacity:.55}
+.tag{font-size:11.5px;border-radius:4px;padding:0 5px;border:1px solid currentColor;line-height:1.6;white-space:nowrap}
+.tag.sel{color:var(--accent-d)}.tag.dg{color:#b3261e;background:rgba(200,55,45,.08)}.tag.new{color:var(--cG)}
+.flag{width:20px;height:15px;border-radius:2px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(0,0,0,.15);object-fit:cover;flex:none}
+.more{width:100%;border:1px dashed var(--line);background:none;border-radius:10px;padding:10px;font-size:14px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:18px;font-size:14px}
+.mapbox{position:sticky;top:calc(var(--hd) + 10px);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px}
+.map{position:relative;height:calc(100vh - var(--hd) - 60px);min-height:360px;border-radius:8px;overflow:hidden;background:var(--sea)}
+.map svg{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.map .land path{fill:var(--out);stroke:var(--paper);stroke-width:.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.map .land path.in{fill:var(--land);stroke:#c9bfae}
+.map .land path.cur{fill:#fbefd9}
+.pin{stroke:#fff;vector-effect:non-scaling-stroke}
+.pin.dim{opacity:.6}
+.pin.act{stroke:#111;stroke-width:2.5}
+.mapbtns{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}
+.mapbtns button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:18px;display:grid;place-items:center}
+.maphint{position:absolute;left:8px;bottom:6px;font-size:11.5px;color:var(--ink2);background:color-mix(in srgb,var(--card) 80%,transparent);padding:1px 6px;border-radius:4px;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted);padding:6px 4px 0}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+#tip{position:absolute;pointer-events:none;background:#1f2226;color:#fff;font-size:13px;line-height:1.4;padding:4px 8px;border-radius:6px;max-width:260px;display:none;z-index:3}
+@media (max-width:999px){.s-wrap{grid-template-columns:minmax(0,1fr)}.mapbox{position:static;order:-1}.map{height:42vh;min-height:260px}}
+@media (max-width:600px){main{padding:10px 10px 60px}.map{height:36vh}.fg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-search" aria-labelledby="h-search">
+  <h1 id="h-search" style="font-size:24px;margin:4px 0 2px">さがす</h1>
+  <p class="proto">試作版です。制作中です。精選物件（世界遺産97件、ジオパーク50地域）には解説と見どころが入っています。写真・行き方・公式観光サイトは準備中です。</p>
+  <div class="s-wrap">
+    <div class="s-side">
+      <div class="qrow"><input id="q" type="search" placeholder="名前・国・英語名で探す（例: べねちあ）" aria-label="ことばで探す" autocomplete="off"><span id="cnt" aria-live="polite"></span></div>
+      <div class="chips" role="group" aria-label="表示するもの">
+        <button class="ch" id="sh-sel" aria-pressed="true"><span class="dot" style="background:var(--cC)"></span>精選の世界遺産 <small id="n-sel"></small></button>
+        <button class="ch" id="sh-oth" aria-pressed="false"><span class="dot" style="background:var(--cC);opacity:.55"></span>ほかの世界遺産 <small id="n-oth"></small></button>
+        <button class="ch" id="sh-gsel" aria-pressed="true"><span class="dia"></span>精選のジオパーク <small id="n-gsel"></small></button>
+        <button class="ch" id="sh-goth" aria-pressed="false"><span class="dia" style="opacity:.55"></span>ほかのジオパーク <small id="n-goth"></small></button>
+      </div>
+      <details class="flt" id="flt">
+        <summary>絞り込み <span id="fsum" class="small muted"></span></summary>
+        <div class="fg">
+          <label for="f-c">国</label><select id="f-c"><option value="">すべての国</option></select>
+          <span class="lb">分類</span><div class="chips" id="f-k"></div>
+          <label for="f-e">時代</label><select id="f-e"><option value="">すべての時代</option></select>
+          <label for="f-t">種類</label><select id="f-t"><option value="">すべての種類</option></select>
+          <label for="f-p">登録・認定</label><select id="f-p"><option value="">すべての年</option><option value="0-1989">1989年まで</option><option value="1990-1999">1990年代</option><option value="2000-2009">2000年代</option><option value="2010-2019">2010年代</option><option value="2020-2026">2020年以降</option><option value="2026-2026">2026年の新登録・認定</option></select>
+          <span class="lb">登録基準</span><div class="chips crit" id="f-cr"></div>
+          <span class="lb">そのほか</span><div class="chips" id="f-x"></div>
+        </div>
+        <p class="note" id="fnote" style="margin:0 0 8px"></p>
+      </details>
+      <div class="lhead">
+        <button id="reset">条件をもとに戻す</button>
+        <label class="small muted">並べかた <select id="sort"><option value="country">国別</option><option value="kana">五十音順</option><option value="old">登録年の古い順</option><option value="new">登録年の新しい順</option></select></label>
+      </div>
+      <ul id="list" aria-label="結果の一覧"></ul>
+    </div>
+    <div class="mapbox">
+      <div class="map" id="map">
+        <svg id="svg" role="img" aria-label="ヨーロッパの地図。点を押すと解説が開きます。"><g id="wld"><g class="land" id="land"></g><g id="pins"></g></g></svg>
+        <div class="mapbtns"><button data-z="1.6" aria-label="拡大">＋</button><button data-z="0.625" aria-label="縮小">−</button><button data-z="0" aria-label="全体を表示">⌂</button></div>
+        <div class="maphint">ホイール・2本指で拡大／ドラッグで移動</div>
+        <div id="tip"></div>
+      </div>
+      <div class="legend"><span><i class="mk" style="background:var(--cC)"></i>文化遺産</span><span><i class="mk" style="background:var(--cN)"></i>自然遺産</span><span><i class="mk" style="background:var(--cM)"></i>複合遺産</span><span><i class="mk g" style="background:var(--cG)"></i>世界ジオパーク</span><span>大きい点＝精選物件</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pg h1{font-size:30px;margin:6px 0 6px}
+.pg h2{font-size:21px;margin:26px 0 8px}
+.pg p,.pg li{max-width:46em}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:8px}
+.hero .lead{font-size:17px;color:var(--ink2)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:10px 14px}
+.stat b{display:block;font-family:var(--serif);font-size:30px;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.go{display:inline-block;font-weight:700;font-size:17px;padding:11px 22px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none}
+.go:hover{background:var(--accent-d)}
+#mini{width:100%;aspect-ratio:4/3;background:var(--sea);border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;max-width:900px;background:var(--card);font-size:15px}
+.t th,.t td{border:1px solid var(--line2);padding:7px 10px;text-align:left;vertical-align:top}
+.t th{background:color-mix(in srgb,var(--line2) 60%,var(--card));font-weight:700}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.cbtn{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;text-align:left}
+.cbtn:hover{border-color:var(--ink2)}
+.cbtn .flag{width:30px;height:22px}
+.cbtn small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
+@media (max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.t{font-size:14px}}
+</style>
+<section class="view pg" id="v-top">
+  <div class="hero">
+    <div>
+      <h1>ヨーロッパの世界遺産と世界ジオパーク</h1>
+      <p class="lead">ヨーロッパ各地の世界遺産とユネスコ世界ジオパークを、地図と一覧で探せる教材です。名前や国で探し、点を押すと解説が開きます。</p>
+      <div class="stats" id="stats"></div>
+      <a class="go" href="#search">さがす</a>
+      <p class="small muted" id="asof"></p>
+    </div>
+    <svg id="mini" role="img" aria-label="世界遺産と世界ジオパークの分布"></svg>
+  </div>
+  <h2>使いかた</h2>
+  <ol>
+    <li>「さがす」で、名前・国・英語名を入れるか、絞り込みで条件を選びます。</li>
+    <li>一覧の行か地図の点を押すと、解説が開きます。</li>
+    <li>「テーマ別コース」では、精選物件を世界史・地理のテーマごとにたどれます。</li>
+    <li>最初は精選物件だけを表示しています。「ほかの世界遺産」「ほかのジオパーク」を押すと、すべてが出ます。</li>
+  </ol>
+  <p class="small muted">範囲：ヨーロッパの国々（トルコ、ロシア、ジョージア、アルメニア、アゼルバイジャン、イスラエル、ヨーロッパの外の海外領土は除く）。</p>
+</section>
+
+<section class="view pg" id="v-about">
+  <h1>世界遺産と世界ジオパーク</h1>
+  <h2>世界遺産の3つの分類</h2>
+  <table class="t"><tr><th>分類</th><th>内容</th><th>この教材の件数</th></tr>
+  <tr><td>文化遺産</td><td>遺跡、建物、町並みなど</td><td id="k-C"></td></tr><tr><td>自然遺産</td><td>地形、生態系、自然の景観など</td><td id="k-N"></td></tr><tr><td>複合遺産</td><td>文化と自然の両方の価値を持つもの</td><td id="k-M"></td></tr></table>
+  <h2>登録基準（10項目）</h2>
+  <p>文化遺産は(i)〜(vi)、自然遺産は(vii)〜(x)の中から1つ以上を満たして登録されます。複合遺産は両方から1つ以上を満たします。</p>
+  <table class="t" id="crit-t"><tr><th>基準</th><th>ひとことでいうと</th><th>件数</th></tr></table>
+  <h2>リストの上での扱い</h2>
+  <table class="t">
+  <tr><th>名前</th><th>内容</th></tr>
+  <tr><td>文化的景観</td><td>人と自然が一緒につくってきた景観。文化遺産の中の区分です。</td></tr>
+  <tr><td>危機遺産</td><td>戦争、災害、開発などで重大な危険にさらされている物件のリストです。</td></tr>
+  <tr><td>登録抹消</td><td>価値が失われたとして、リストから外された物件。ヨーロッパではドレスデン・エルベ渓谷（2009年）とリヴァプール（2021年）。この教材の検索には出ません。</td></tr>
+  <tr><td>国境を越える物件</td><td>複数の国にまたがる物件。</td></tr>
+  </table>
+  <h2>世界遺産と世界ジオパークのちがい</h2>
+  <table class="t">
+  <tr><th></th><th>世界遺産</th><th>世界ジオパーク</th></tr>
+  <tr><td>根拠</td><td>1972年の世界遺産条約</td><td>ユネスコの事業（2015年に正式な認定に）</td></tr>
+  <tr><td>目的</td><td>顕著な普遍的価値を持つものを守る</td><td>大地の遺産を守り、教育と地域の持続可能な発展に生かす</td></tr>
+  <tr><td>単位</td><td>物件</td><td>地域（市町村をいくつも含む広い範囲）</td></tr>
+  <tr><td>決め方</td><td>世界遺産委員会（毎年7月ごろ）</td><td>専門家の評議会が審査し、ユネスコ執行委員会が決める（毎年4月ごろ）</td></tr>
+  <tr><td>期限</td><td>なし（抹消されることはある）</td><td>4年ごとに再審査</td></tr>
+  </table>
+  <p class="small muted">世界遺産とまちがえやすいユネスコの仕組みに、無形文化遺産（祭り・芸能・技術）、世界の記憶（文書・記録）、生物圏保存地域などもあります。</p>
+</section>
+
+<section class="view pg" id="v-countries">
+  <h1>国別</h1>
+  <p>国を選ぶと、その国の世界遺産と世界ジオパークを「さがす」で表示します。数は、国境を越える物件をそれぞれの国に数えています。</p>
+  <div class="cgrid" id="cgrid"></div>
+</section>
+
+<section class="view pg" id="v-themes"><h1>テーマ別コース</h1><p>精選物件を、世界史・地理の学びのテーマごとにまとめました。名前を押すと解説が開きます。</p><div id="thl" class="chips" style="margin:6px 0 4px"></div><div id="thx"></div></section>
+<section class="view pg" id="v-glossary"><h1>用語集</h1><p>準備中です。構成資産、緩衝地帯、文化的景観、顕著な普遍的価値などの用語を説明します。</p></section>
+<section class="view pg" id="v-sources">
+  <h1>出典</h1>
+  <ul>
+    <li>世界遺産の一覧・登録年・分類・登録基準・危機遺産・位置：<a href="https://whc.unesco.org/en/list/" target="_blank" rel="noopener">ユネスコ世界遺産センター World Heritage List</a>（2026年7月の第48回世界遺産委員会まで）</li>
+    <li>世界遺産の日本語名：日本語版ウィキペディア「世界遺産の一覧 (ヨーロッパ)」。日本語の登録名には公認の訳がなく、資料によって違います。</li>
+    <li>世界ジオパークの一覧：<a href="https://www.unesco.org/en/iggp/geoparks/list" target="_blank" rel="noopener">ユネスコ UNESCO Global Geoparks</a>（2026年4月時点）。日本語名と認定年は日本語版ウィキペディア「ユネスコ世界ジオパーク」によります。</li>
+    <li>地図：Natural Earth（world-atlas）。国旗：flag-icons（MITライセンス）。</li>
+  </ul>
+</section>
+</main>
+
+<style>
+#sheet{position:fixed;inset:0;z-index:100;display:none}
+#sheet.open{display:block}
+#sheet .bk{position:absolute;inset:0;background:rgba(20,22,26,.42)}
+#sheet .pn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100% - 24px));max-height:86vh;overflow:auto;background:var(--card);border-radius:14px;padding:20px 22px 24px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#sheet .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+#sheet h2{margin:0 46px 2px 0;font-size:23px}
+#sheet .en{font-size:13px;color:var(--muted);margin:0 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.meta span{font-size:13px;background:color-mix(in srgb,var(--line2) 55%,var(--card));border-radius:6px;padding:2px 8px;display:inline-flex;gap:5px;align-items:center}
+.meta span.dg{background:rgba(200,55,45,.12);color:#b3261e}
+#sheet h3{font-size:16px;margin:16px 0 6px}
+.crl{margin:0;padding:0;list-style:none;font-size:14.5px}
+.crl li{padding:3px 0;border-bottom:1px dotted var(--line)}
+.crl b{display:inline-block;min-width:3.4em;color:var(--muted);font-weight:700}
+.wait{font-size:14px;background:color-mix(in srgb,var(--line2) 50%,var(--card));border-radius:8px;padding:8px 12px}
+.near{display:flex;flex-direction:column;gap:4px}
+.near button{text-align:left;background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:7px 10px;font-size:14px;display:flex;gap:8px;align-items:center}
+.near button:hover{border-color:var(--accent)}
+.near small{color:var(--muted);margin-left:auto;white-space:nowrap}
+.lead2{font-size:15.5px;margin:0 0 6px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.tg a,.tg span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;text-decoration:none;color:var(--ink2)}
+.body p{margin:0 0 .6em;font-size:15.5px;line-height:1.85}
+.pts{margin:0;padding-left:1.3em;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.links a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;text-decoration:none;color:var(--ink);background:var(--card);min-height:44px}
+.links a:hover{border-color:var(--ink2)}
+@media (max-width:600px){#sheet .pn{top:auto;bottom:0;left:0;transform:none;width:100%;max-height:88vh;border-radius:14px 14px 0 0;padding:18px 16px 26px}}
+</style>
+<div id="sheet" aria-hidden="true"><div class="bk"></div><div class="pn" role="dialog" aria-modal="true" aria-labelledby="sh-t"><button class="x" aria-label="閉じる">×</button><div class="ct"></div></div></div>
+
+<script src="data/map.js"></script>
+<script src="data/sites.js"></script>
+<script>
+{
+const D=window.DATA,M=window.MAP,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CN={al:'アルバニア',ad:'アンドラ',at:'オーストリア',by:'ベラルーシ',be:'ベルギー',ba:'ボスニア・ヘルツェゴビナ',bg:'ブルガリア',hr:'クロアチア',cy:'キプロス',cz:'チェコ',dk:'デンマーク',ee:'エストニア',fi:'フィンランド',fr:'フランス',de:'ドイツ',gr:'ギリシャ',va:'バチカン',hu:'ハンガリー',is:'アイスランド',ie:'アイルランド',it:'イタリア',lv:'ラトビア',lt:'リトアニア',lu:'ルクセンブルク',mt:'マルタ',me:'モンテネグロ',nl:'オランダ',mk:'北マケドニア',no:'ノルウェー',pl:'ポーランド',pt:'ポルトガル',md:'モルドバ',ro:'ルーマニア',sm:'サンマリノ',rs:'セルビア',sk:'スロバキア',si:'スロベニア',es:'スペイン',se:'スウェーデン',ch:'スイス',ua:'ウクライナ',gb:'イギリス'};
+const CR=['','人間の創造の才能を示す傑作','文化の交流によって、建築・技術・町づくりなどに影響を与えた','消えた文明や、今に続く文化的な伝統の証拠','歴史のある時代を代表する建物・技術・景観の典型','伝統的な集落や、土地・海の使い方の典型','出来事・生きた伝統・思想・信仰・芸術と深く結びつく','すぐれた自然の美しさや、めずらしい自然現象','地球の歴史を示す地形・地質・化石','生態系や生き物の進化の過程を示す','絶滅のおそれのある生き物がすむ、生物多様性の宝庫'];
+const RN=['','i','ii','iii','iv','v','vi','vii','viii','ix','x'];
+const KN={C:'文化遺産',N:'自然遺産',M:'複合遺産'},KC={C:'var(--cC)',N:'var(--cN)',M:'var(--cM)'};
+const ERA={P:'先史',A:'古代',M:'中世',R:'ルネサンス（15〜16世紀）',B:'近世（17〜18世紀）',I:'近代（19世紀）',T:'20世紀以降'};
+const TYP={r:'遺跡',c:'宗教建築',p:'城・宮殿',t:'歴史地区・町並み',f:'要塞・城壁',i:'産業遺産・技術',a:'近現代建築',w:'記憶の場',g:'庭園・景観',m:'山・氷河',s:'海岸・島',l:'森・湖・川',v:'洞窟・化石・火山'};
+const TH={pr:['先史時代','洞窟壁画、巨石の墓や環状列石など、文字のない時代の人々の暮らしと祈りの跡。'],gr:['古代ギリシャ・ローマ','ポリスの神殿から、ローマ帝国の都市や国境の防壁まで、地中海に広がった古代文明の舞台。'],go:['中世の教会と修道院','ロマネスクやゴシックの大聖堂、巡礼地、正教の修道院など、中世ヨーロッパの信仰の形。'],is:['イスラームとレコンキスタ','イベリア半島に残るイスラーム王朝の建築と、キリスト教徒による再征服の歴史。'],re:['ルネサンスと宗教改革','イタリアで花開いたルネサンスと、ルターに始まる宗教改革の舞台。'],ab:['王と宮殿','絶対王政の宮殿や王家の城など、王の権威を示した建物。'],ha:['海と交易','ハンザ同盟の都市、海洋共和国、大航海時代の港など、海でつながったヨーロッパ。'],ir:['産業と技術','産業革命の工場や鉱山、測量や排水の技術など、技術の発展を伝える遺産。'],mo:['20世紀の建築','バウハウスやル・コルビュジエなど、近代建築の作品。'],wm:['戦争と記憶','戦争やホロコーストの悲劇を伝え、平和と和解を考える場所。'],e89:['1989年とつながる場所','東欧革命やバルトの道の舞台。前作「1989年」の教材とあわせて学べます。'],na:['自然と大地','火山、氷河、カルスト、化石など、地球の活動がつくった地形。ジオパークの多くがここに入ります。']};
+const flag=c=>`<img class="flag" src="flags/${c}.svg" alt="" loading="lazy">`;
+const cname=it=>it.c.length>3?`${it.c.length}か国`:it.c.map(c=>CN[c]).join('・');
+const items=[...D.wh.map(o=>({...o,t:'w',key:'w'+o.id})),...D.gp.map(o=>({...o,t:'g',key:o.id}))];
+const byKey=Object.fromEntries(items.map(i=>[i.key,i]));
+
+/* ---- search text ---- */
+const latin=s=>s.replace(/[A-Za-zÀ-ɏ]+/g,w=>w.normalize('NFD').replace(/[̀-ͯ]/g,''));
+function norm(s){s=latin(String(s||'').normalize('NFKC').toLowerCase());
+  s=s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
+  return s.replace(/ヴァ/g,'バ').replace(/ヴィ/g,'ビ').replace(/ヴェ/g,'ベ').replace(/ヴォ/g,'ボ').replace(/ヴ/g,'ブ').replace(/[ツテ]ィ/g,'チ').replace(/ヂ/g,'ジ').replace(/ヅ/g,'ズ').replace(/ヶ/g,'ケ').replace(/[ー・＝=\s\-－—‐、,.()（）「」『』:：/／'’"゛]/g,'');}
+items.forEach(i=>{i.ix=norm(i.ja)+'|'+norm(i.en)+'|'+i.c.map(c=>norm(CN[c])).join('|')+'|'+norm(i.s);});
+
+/* ---- state ---- */
+const S0={q:'',sel:true,oth:false,gsel:true,goth:false,c:'',e:'',t:'',k:new Set(),cr:new Set(),p:'',cl:false,dg:false,tb:false,sort:'country'};
+let S={...S0,k:new Set(),cr:new Set()};
+const whOnly=()=>S.k.size||S.cr.size||S.cl||S.dg||S.tb||S.e;
+function pass(i){
+  if(i.t==='w'){if(i.sel?!S.sel:!S.oth)return false;}else{if((i.sel?!S.gsel:!S.goth)||whOnly())return false;}
+  if(S.c&&!i.c.includes(S.c))return false;
+  if(i.t==='w'){if(S.k.size&&!S.k.has(i.k))return false;for(const c of S.cr)if(!i.cr.includes(c))return false;if(S.cl&&!i.cl||S.dg&&!i.dg||S.tb&&!i.tb)return false;}
+  if(S.e&&!(i.e||'').includes(S.e))return false;
+  if(S.t&&!(i.ty||'').includes(S.t))return false;
+  if(S.p){const [a,b]=S.p.split('-').map(Number);if(i.y<a||i.y>b)return false;}
+  if(S.q){const ts=S.q.split(/\s+/).map(norm).filter(Boolean);for(const t of ts)if(!i.ix.includes(t))return false;}
+  return true;}
+const coll=new Intl.Collator('ja');
+const pc=i=>S.c||i.c[0];
+function sorted(a){const k=S.sort;return a.sort(k==='kana'?(x,y)=>coll.compare(x.ja,y.ja):k==='old'?(x,y)=>x.y-y.y||coll.compare(x.ja,y.ja):k==='new'?(x,y)=>y.y-x.y||coll.compare(x.ja,y.ja):(x,y)=>coll.compare(CN[pc(x)],CN[pc(y)])||(x.t>y.t?-1:x.t<y.t?1:0)||(y.sel|0)-(x.sel|0)||coll.compare(x.ja,y.ja));}
+
+/* ---- controls ---- */
+$('#n-sel').textContent=D.wh.filter(o=>o.sel).length;$('#n-oth').textContent=D.wh.filter(o=>!o.sel).length;$('#n-gsel').textContent=D.gp.filter(o=>o.sel).length;$('#n-goth').textContent=D.gp.filter(o=>!o.sel).length;
+const cnt={};items.forEach(i=>i.c.forEach(c=>cnt[c]=(cnt[c]||0)+1));
+Object.keys(CN).sort((a,b)=>coll.compare(CN[a],CN[b])).filter(c=>cnt[c]).forEach(c=>$('#f-c').insertAdjacentHTML('beforeend',`<option value="${c}">${CN[c]}（${cnt[c]}）</option>`));
+$('#f-e').insertAdjacentHTML('beforeend',Object.entries(ERA).map(([k,v])=>`<option value="${k}">${v}</option>`).join(''));
+$('#f-t').insertAdjacentHTML('beforeend',Object.entries(TYP).map(([k,v])=>`<option value="${k}">${v}</option>`).join(''));
+$('#f-k').innerHTML=['C','N','M'].map(k=>`<button class="ch" data-k="${k}" aria-pressed="false"><span class="dot" style="background:${KC[k]}"></span>${KN[k].slice(0,2)}</button>`).join('');
+$('#f-cr').innerHTML=RN.slice(1).map((r,j)=>`<button class="ch" data-cr="${j+1}" aria-pressed="false" title="${esc(CR[j+1])}">(${r})</button>`).join('');
+$('#f-x').innerHTML=[['cl','文化的景観'],['dg','危機遺産'],['tb','国境を越える']].map(([k,l])=>`<button class="ch" data-x="${k}" aria-pressed="false">${l}</button>`).join('');
+function syncUI(){
+  $('#sh-sel').setAttribute('aria-pressed',S.sel);$('#sh-oth').setAttribute('aria-pressed',S.oth);$('#sh-gsel').setAttribute('aria-pressed',S.gsel);$('#sh-goth').setAttribute('aria-pressed',S.goth);
+  $$('#f-k .ch').forEach(b=>b.setAttribute('aria-pressed',S.k.has(b.dataset.k)));$$('#f-cr .ch').forEach(b=>b.setAttribute('aria-pressed',S.cr.has(+b.dataset.cr)));
+  $$('#f-x .ch').forEach(b=>b.setAttribute('aria-pressed',S[b.dataset.x]));$('#f-c').value=S.c;$('#f-p').value=S.p;$('#f-e').value=S.e;$('#f-t').value=S.t;$('#sort').value=S.sort;
+  const n=(S.c?1:0)+S.k.size+S.cr.size+(S.p?1:0)+(S.e?1:0)+(S.t?1:0)+S.cl+S.dg+S.tb;$('#fsum').textContent=n?`（${n}つの条件）`:'';
+  $('#fnote').textContent=(S.gsel||S.goth)&&whOnly()?'時代・分類・登録基準・「そのほか」は世界遺産だけの条件なので、選んでいる間はジオパークを表示しません。':'';}
+$('#sh-sel').onclick=()=>{S.sel=!S.sel;run();};$('#sh-oth').onclick=()=>{S.oth=!S.oth;run();};$('#sh-gsel').onclick=()=>{S.gsel=!S.gsel;run();};$('#sh-goth').onclick=()=>{S.goth=!S.goth;run();};
+$('#f-k').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;S.k.has(b.dataset.k)?S.k.delete(b.dataset.k):S.k.add(b.dataset.k);run();};
+$('#f-cr').onclick=e=>{const b=e.target.closest('[data-cr]');if(!b)return;const v=+b.dataset.cr;S.cr.has(v)?S.cr.delete(v):S.cr.add(v);run();};
+$('#f-x').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;S[b.dataset.x]=!S[b.dataset.x];run();};
+$('#f-c').onchange=e=>{S.c=e.target.value;run(true);};$('#f-p').onchange=e=>{S.p=e.target.value;run();};$('#f-e').onchange=e=>{S.e=e.target.value;run();};$('#f-t').onchange=e=>{S.t=e.target.value;run();};$('#sort').onchange=e=>{S.sort=e.target.value;run();};
+let qt;$('#q').oninput=e=>{S.q=e.target.value.trim();clearTimeout(qt);qt=setTimeout(()=>run(),120);};
+$('#reset').onclick=()=>{S={...S0,k:new Set(),cr:new Set()};$('#q').value='';run(true);};
+
+/* ---- list ---- */
+let shown=[],limit=80;
+function row(i){const new26=i.y===2026?`<span class="tag new">${i.t==='w'?'2026年登録':'2026年認定'}</span>`:'';
+  const mk=i.t==='w'?`<i class="mk${i.sel?'':' dim'}" style="background:${KC[i.k]}"></i>`:`<i class="mk g" style="background:var(--cG)"></i>`;
+  const sub=i.t==='w'?`${KN[i.k]}・${i.y}年`:`世界ジオパーク・${i.y}年`;
+  return `<li><button class="it" data-key="${i.key}">${mk}<b>${esc(i.ja)}</b>${i.s?`<span class="sm">${esc(i.s)}</span>`:''}<span class="sub">${i.c.slice(0,3).map(flag).join('')}${esc(cname(i))}<span>${sub}</span>${i.sel?'<span class="tag sel">精選</span>':''}${i.dg?'<span class="tag dg">危機遺産</span>':''}${new26}</span></button></li>`;}
+function renderList(){
+  const ul=$('#list');let h='',g='';
+  shown.slice(0,limit).forEach(i=>{if(S.sort==='country'){const c=pc(i);if(c!==g){g=c;h+=`<li class="gh">${flag(c)}${CN[c]}</li>`;}}h+=row(i);});
+  if(!shown.length)h=`<li class="empty">条件に合うものがありません。表示するもの（上のボタン）や絞り込みを見直してください。</li>`;
+  if(shown.length>limit)h+=`<li><button class="more" id="more">さらに表示（残り${shown.length-limit}件）</button></li>`;
+  ul.innerHTML=h;const m=$('#more');if(m)m.onclick=()=>{limit+=120;renderList();};}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)open(b.dataset.key);});
+$('#list').addEventListener('pointerover',e=>{const b=e.target.closest('.it');hiPin(b?b.dataset.key:null);});
+$('#list').addEventListener('pointerleave',()=>hiPin(null));
+
+/* ---- map ---- */
+const svg=$('#svg'),wld=$('#wld'),pinsG=$('#pins');
+const [VX,VY,VW,VH]=M.vb;svg.setAttribute('viewBox',M.vb.join(' '));
+$('#land').innerHTML=M.land.map(l=>`<path d="${l.d}" class="${l.s?'in':''}" data-i="${l.i}"></path>`).join('');
+const NS='http://www.w3.org/2000/svg';
+items.forEach(i=>{const el=document.createElementNS(NS,i.t==='w'?'circle':'rect');el.setAttribute('class','pin'+(i.sel?'':' dim'));el.style.fill=i.t==='w'?KC[i.k]:'var(--cG)';i.el=el;pinsG.appendChild(el);});
+let s=1,tx=0,ty=0;
+const pos=i=>(S.c&&i.p&&i.p[S.c])?[i.p[S.c][0],i.p[S.c][1]]:[i.x,i.y2];
+const rad=i=>(i.t==='g'?(i.sel?5:4):(i.sel?5.2:3.4));
+function place(){for(const i of items){if(i.el.style.display==='none')continue;const [x,y]=pos(i),r=rad(i)*(i.act?1.5:1)/s;
+  if(i.t==='w'){i.el.setAttribute('cx',x);i.el.setAttribute('cy',y);i.el.setAttribute('r',r);}else{i.el.setAttribute('x',x-r);i.el.setAttribute('y',y-r);i.el.setAttribute('width',2*r);i.el.setAttribute('height',2*r);i.el.setAttribute('transform',`rotate(45 ${x} ${y})`);}
+  i.el.style.strokeWidth=i.act?'':(i.sel?1.3:.8);}}
+function apply(){wld.setAttribute('transform',`translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${s.toFixed(4)})`);place();}
+function fit(b){const [x0,y0,x1,y1]=b,w=Math.max(x1-x0,40),h=Math.max(y1-y0,40);s=Math.max(.9,Math.min(14,Math.min(VW/w,VH/h)));tx=VX+VW/2-(x0+x1)/2*s;ty=VY+VH/2-(y0+y1)/2*s;apply();}
+function fitItems(a){if(!a.length){fit([VX,VY,VX+VW,VY+VH]);return;}const xs=a.map(i=>pos(i)[0]),ys=a.map(i=>pos(i)[1]);const pad=18;fit([Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)+pad,Math.max(...ys)+pad]);}
+function zoomAt(px,py,f){const ns=Math.max(.9,Math.min(14,s*f));tx=px-(px-tx)*ns/s;ty=py-(py-ty)*ns/s;s=ns;apply();}
+function toSvg(cx,cy){const m=svg.getScreenCTM();if(!m)return{x:0,y:0};const p=new DOMPoint(cx,cy).matrixTransform(m.inverse());return{x:p.x,y:p.y};}
+function nearest(cx,cy,px){const p=toSvg(cx,cy),m=svg.getScreenCTM(),u=px/(m?m.a:1);let best=null,bd=Infinity;
+  for(const i of items){if(i.el.style.display==='none')continue;const [x,y]=pos(i);const d=Math.hypot(x*s+tx-p.x,y*s+ty-p.y);if(d<bd){bd=d;best=i;}}return bd<=u?best:null;}
+const ptrs=new Map();let moved=0,last=null;
+svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===1)moved=0;last=null;});
+svg.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId)){if(e.pointerType==='mouse'){const i=nearest(e.clientX,e.clientY,12);tip(i,e);}return;}
+  const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved+=Math.abs(e.clientX-prev.x)+Math.abs(e.clientY-prev.y);
+  if(ptrs.size===1){const a=toSvg(prev.x,prev.y),b=toSvg(e.clientX,e.clientY);tx+=b.x-a.x;ty+=b.y-a.y;apply();}
+  else if(ptrs.size===2){const [p1,p2]=[...ptrs.values()];const d=Math.hypot(p1.x-p2.x,p1.y-p2.y);const c=toSvg((p1.x+p2.x)/2,(p1.y+p2.y)/2);if(last)zoomAt(c.x,c.y,d/last);last=d;}});
+const up=e=>{const was=ptrs.size;ptrs.delete(e.pointerId);last=null;if(was===1&&moved<8){const i=nearest(e.clientX,e.clientY,e.pointerType==='mouse'?12:20);if(i)open(i.key);}};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);last=null;});
+svg.addEventListener('pointerleave',()=>tip(null));
+svg.addEventListener('wheel',e=>{e.preventDefault();const p=toSvg(e.clientX,e.clientY);zoomAt(p.x,p.y,Math.exp(-e.deltaY*.0015));},{passive:false});
+$$('.mapbtns button').forEach(b=>b.onclick=()=>{const z=+b.dataset.z;if(!z){fitItems(shown);return;}zoomAt(VX+VW/2,VY+VH/2,z);});
+function tip(i,e){const t=$('#tip');if(!i){t.style.display='none';svg.style.cursor='';return;}const r=$('#map').getBoundingClientRect();t.textContent=i.ja;t.style.display='block';t.style.left=Math.min(e.clientX-r.left+12,r.width-270)+'px';t.style.top=(e.clientY-r.top+12)+'px';svg.style.cursor='pointer';}
+let hiK=null;function hiPin(k){if(hiK&&byKey[hiK]){byKey[hiK].act=false;byKey[hiK].el.classList.remove('act');}hiK=k;if(k){const i=byKey[k];i.act=true;i.el.classList.add('act');pinsG.appendChild(i.el);}place();}
+
+/* ---- run ---- */
+function run(refit){syncUI();shown=sorted(items.filter(pass));limit=80;const vis=new Set(shown);
+  for(const i of items)i.el.style.display=vis.has(i)?'':'none';
+  $$('#land path').forEach(p=>p.classList.toggle('cur',!!S.c&&p.dataset.i===S.c));
+  $('#cnt').textContent=`${shown.length}件`;renderList();if(refit)fitItems(shown);else place();}
+
+/* ---- detail ---- */
+const R=6371,rad2=d=>d*Math.PI/180;
+const dist=(a,b)=>{const dl=rad2(b.lat-a.lat),dn=rad2(b.lon-a.lon);const h=Math.sin(dl/2)**2+Math.cos(rad2(a.lat))*Math.cos(rad2(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
+const sheet=$('#sheet');
+function open(key){const i=byKey[key];if(!i)return;
+  const near=items.filter(j=>j!==i).map(j=>[j,dist(i,j)]).filter(([,d])=>d<=60).sort((a,b)=>a[1]-b[1]).slice(0,8);
+  const meta=[`<span>${i.c.slice(0,6).map(flag).join('')} ${esc(i.c.map(c=>CN[c]).join('・'))}</span>`,
+    i.t==='w'?`<span>${KN[i.k]}</span><span>${i.y}年登録</span>`:`<span>世界ジオパーク</span><span>${i.y}年認定</span>`,
+    i.sel?'<span>精選物件</span>':'',i.cl?'<span>文化的景観</span>':'',i.dg?'<span class="dg">危機遺産</span>':'',i.tb?'<span>国境を越える物件</span>':''].join('');
+  let h=`<h2 id="sh-t">${esc(i.ja)}</h2><p class="en">${esc(i.en)}</p><div class="meta">${meta}</div>`;
+  if(i.s)h+=`<p class="lead2">${esc(i.s)}</p>`;
+  const tl=[...(i.e||'')].map(k=>ERA[k]).concat([...(i.ty||'')].map(k=>TYP[k])).filter(Boolean);
+  if(tl.length)h+=`<div class="tg">${tl.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+  if(i.b){h+=`<h3>解説</h3><div class="body">${i.b.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div><h3>見どころ</h3><ul class="pts">${i.pt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    h+=`<div class="tg" style="margin-top:10px">${i.th.map(k=>TH[k]?`<a href="#themes" data-th="${k}">テーマ：${esc(TH[k][0])}</a>`:'').join('')}</div>`;
+    h+=`<p class="wait" style="margin-top:12px">写真・行き方・公式観光サイトは準備中です。</p>`;}
+  if(i.t==='w')h+=`<h3>登録基準</h3><ul class="crl">${i.cr.map(c=>`<li><b>(${RN[c]})</b>${CR[c]}</li>`).join('')}</ul>`;
+  if(i.ap)h+=`<p class="small muted">地図の位置は、地域のおおよその中心です。</p>`;
+  if(near.length)h+=`<h3>近くの世界遺産とジオパーク（60km以内）</h3><div class="near">${near.map(([j,d])=>`<button data-key="${j.key}">${j.t==='w'?`<i class="mk" style="background:${KC[j.k]}"></i>`:'<i class="mk g" style="background:var(--cG)"></i>'}${esc(j.ja)}<small>約${Math.round(d)}km</small></button>`).join('')}</div>`;
+  const gm=`https://www.google.com/maps/search/?api=1&query=${i.lat}%2C${i.lon}`;
+  const links=[i.t==='w'?`<a href="https://whc.unesco.org/en/list/${i.id}" target="_blank" rel="noopener">ユネスコの公式ページ ↗</a>`:`<a href="https://www.unesco.org/en/iggp/geoparks/list" target="_blank" rel="noopener">ユネスコの世界ジオパーク一覧 ↗</a>`,
+    i.w?`<a href="https://ja.wikipedia.org/wiki/${encodeURIComponent(i.w.split('#')[0])}" target="_blank" rel="noopener">Wikipedia（日本語）↗</a>`:'',
+    `<a href="${gm}" target="_blank" rel="noopener">Googleマップで見る ↗</a>`,
+    (i.th||[]).includes('e89')?`<a href="https://ma-jin-kun.github.io/euro1989/" target="_blank" rel="noopener">1989年の教材へ ↗</a>`:''];
+  h+=`<h3>関連リンク</h3><div class="links">${links.join('')}</div>`;
+  $('.ct',sheet).innerHTML=h;sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');$('.pn',sheet).scrollTop=0;$('.x',sheet).focus();hiPin(key);}
+function closeSheet(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');hiPin(null);}
+$('.bk',sheet).onclick=closeSheet;$('.x',sheet).onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet();});
+$('.ct',sheet).addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(b)open(b.dataset.key);});
+
+/* ---- other views ---- */
+const nW=D.wh.length,nG=D.gp.length;
+$('#stats').innerHTML=`<div class="stat"><b>${nW}</b><span>世界遺産</span></div><div class="stat"><b>${nG}</b><span>世界ジオパーク</span></div><div class="stat"><b>${Object.keys(cnt).length}</b><span>か国</span></div>`;
+$('#asof').textContent=`世界遺産は${D.whAsOf}、世界ジオパークは${D.gpAsOf}の時点。`;
+$('#mini').setAttribute('viewBox',M.vb.join(' '));
+$('#mini').innerHTML=`<g>${M.land.map(l=>`<path d="${l.d}" fill="${l.s?'var(--land)':'var(--out)'}" stroke="var(--paper)" stroke-width=".6"/>`).join('')}</g><g>${items.map(i=>i.t==='w'?`<circle cx="${i.x}" cy="${i.y2}" r="${i.sel?4:2.6}" fill="${KC[i.k]}" opacity="${i.sel?1:.6}"/>`:`<rect x="${i.x-3}" y="${i.y2-3}" width="6" height="6" fill="var(--cG)" transform="rotate(45 ${i.x} ${i.y2})"/>`).join('')}</g>`;
+['C','N','M'].forEach(k=>$('#k-'+k).textContent=D.wh.filter(o=>o.k===k).length+'件');
+$('#crit-t').insertAdjacentHTML('beforeend',RN.slice(1).map((r,j)=>`<tr><td>(${r})</td><td>${CR[j+1]}</td><td>${D.wh.filter(o=>o.cr.includes(j+1)).length}件</td></tr>`).join(''));
+const cw={},cg={};D.wh.forEach(o=>o.c.forEach(c=>cw[c]=(cw[c]||0)+1));D.gp.forEach(o=>o.c.forEach(c=>cg[c]=(cg[c]||0)+1));
+$('#cgrid').innerHTML=Object.keys(cnt).sort((a,b)=>coll.compare(CN[a],CN[b])).map(c=>`<button class="cbtn" data-c="${c}">${flag(c)}<span><b>${CN[c]}</b><small>世界遺産 ${cw[c]||0}・ジオパーク ${cg[c]||0}</small></span></button>`).join('');
+$('#cgrid').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;S={...S0,k:new Set(),cr:new Set(),c:b.dataset.c,oth:true,gsel:true,goth:true};location.hash='search';run(true);};
+
+/* ---- themes ---- */
+$('#thl').innerHTML=Object.entries(TH).map(([k,v])=>`<a class="ch" href="#themes" data-th="${k}">${esc(v[0])}</a>`).join('');
+$('#thx').innerHTML=Object.entries(TH).map(([k,v])=>{const its=items.filter(i=>(i.th||[]).includes(k)).sort((a,b)=>(a.t>b.t?-1:a.t<b.t?1:0)||coll.compare(CN[a.c[0]],CN[b.c[0]]));
+  return `<section id="th-${k}" style="scroll-margin-top:70px"><h2>${esc(v[0])} <small class="muted" style="font-size:14px">${its.length}件</small></h2><p>${esc(v[1])}</p><div class="cgrid">${its.map(i=>`<button class="cbtn" data-key="${i.key}">${flag(i.c[0])}<span><b>${esc(i.ja)}</b><small>${esc(cname(i))}・${i.t==='w'?KN[i.k]:'ジオパーク'}</small></span></button>`).join('')}</div></section>`;}).join('');
+$('#thx').addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(b)open(b.dataset.key);});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-th]');if(!a)return;e.preventDefault();closeSheet();if(location.hash!=='#themes')location.hash='themes';setTimeout(()=>{const s=document.getElementById('th-'+a.dataset.th);if(s)s.scrollIntoView({behavior:'smooth'});},60);});
+
+/* ---- routing ---- */
+const VIEWS=['top','search','about','countries','themes','glossary','sources'];
+function route(){let h=location.hash.slice(1);let key=null;if(byKey[h]){key=h;h='search';}if(!VIEWS.includes(h))h='top';
+  if(!key)closeSheet();
+  VIEWS.forEach(v=>$('#v-'+v).classList.toggle('on',v===h));$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  if(h==='search'){requestAnimationFrame(()=>{if(!route.done){fitItems(shown);route.done=1;}if(key)open(key);});}window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);
+run();route();
+window.addEventListener('resize',()=>place());
+}
+</script>
+</body>
+</html>
