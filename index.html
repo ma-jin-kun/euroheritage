@@ -236,6 +236,10 @@ table.t{border-collapse:collapse;width:100%;max-width:900px;background:var(--car
     <li>世界遺産の一覧・登録年・分類・登録基準・危機遺産・位置：<a href="https://whc.unesco.org/en/list/" target="_blank" rel="noopener">ユネスコ世界遺産センター World Heritage List</a>（2026年7月の第48回世界遺産委員会まで）</li>
     <li>世界遺産の日本語名：日本語版ウィキペディア「世界遺産の一覧 (ヨーロッパ)」。日本語の登録名には公認の訳がなく、資料によって違います。</li>
     <li>世界ジオパークの一覧：<a href="https://www.unesco.org/en/iggp/geoparks/list" target="_blank" rel="noopener">ユネスコ UNESCO Global Geoparks</a>（2026年4月時点）。日本語名と認定年は日本語版ウィキペディア「ユネスコ世界ジオパーク」によります。</li>
+    <li>精選物件の解説・見どころ・テーマ：この教材のために書き下ろしました（ユネスコの登録理由、各国の公式資料などをもとにしています）。</li>
+    <li>行き方：2026年12月につくった目安です。時刻表や運賃は変わるので、出かける前に交通機関の公式サイトで確かめてください。</li>
+    <li>公式サイト・観光局のリンク：2026年12月に、ページが開くことを確かめました。物件の公式サイトの一部は、ウィキデータ（Wikidata）の「公式ウェブサイト」の記録をもとにしています。リンク先の多くは外国語のページです。</li>
+    <li>写真：Wikimedia Commons。写真ごとに撮影者とライセンス（クリエイティブ・コモンズなど）を、写真の下に示しています。</li>
     <li>地図：Natural Earth（world-atlas）。国旗：flag-icons（MITライセンス）。</li>
   </ul>
 </section>
@@ -262,6 +266,18 @@ table.t{border-collapse:collapse;width:100%;max-width:900px;background:var(--car
 .near button:hover{border-color:var(--accent)}
 .near small{color:var(--muted);margin-left:auto;white-space:nowrap}
 .lead2{font-size:15.5px;margin:0 0 6px}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px 0 4px;padding-bottom:4px}
+.gal figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.gal .ph{position:relative;width:100%;max-height:400px;background:var(--line2);border-radius:8px;overflow:hidden}
+.gal img{display:block;width:100%;height:100%;object-fit:cover}
+.gal .phx{display:none}
+.gal .nop img{display:none}.gal .nop{aspect-ratio:auto!important;min-height:64px;display:flex;align-items:center;justify-content:center}
+.gal .nop .phx{display:inline-block;padding:10px 14px;font-size:14px}
+.gal figcaption{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.gh{margin:0 0 6px}
+.acc{font-size:15px;margin:0 0 6px}
+.note{font-size:14px;background:#fdf1e7;border-left:4px solid var(--accent);padding:8px 12px;border-radius:6px;margin:10px 0}
+@media (prefers-color-scheme:dark){.note{background:#3a2a20}}
 .tg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
 .tg a,.tg span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;text-decoration:none;color:var(--ink2)}
 .body p{margin:0 0 .6em;font-size:15.5px;line-height:1.85}
@@ -398,28 +414,45 @@ function run(refit){syncUI();shown=sorted(items.filter(pass));limit=80;const vis
 const R=6371,rad2=d=>d*Math.PI/180;
 const dist=(a,b)=>{const dl=rad2(b.lat-a.lat),dn=rad2(b.lon-a.lon);const h=Math.sin(dl/2)**2+Math.cos(rad2(a.lat))*Math.cos(rad2(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
 const sheet=$('#sheet');
+function ofLabel(i){const u=i.of;
+  if(/visitgreece/.test(u))return 'ギリシャ政府観光局の紹介';if(/visitfinland/.test(u))return 'フィンランド政府観光局の紹介（日本語）';
+  if(/artsandculture/.test(u))return 'Google Arts & Cultureの紹介';if(/turismodearagon/.test(u))return 'アラゴン州観光局の紹介';
+  if(/bnpi\.hu/.test(u))return 'ビュック国立公園局（運営団体）';if(/visitlahti/.test(u))return 'ジオパークの公式サイト（ラハティ観光局）';
+  return i.t==='w'?'物件の公式サイト':'ジオパークの公式サイト';}
 function open(key){const i=byKey[key];if(!i)return;
   const near=items.filter(j=>j!==i).map(j=>[j,dist(i,j)]).filter(([,d])=>d<=60).sort((a,b)=>a[1]-b[1]).slice(0,8);
   const meta=[`<span>${i.c.slice(0,6).map(flag).join('')} ${esc(i.c.map(c=>CN[c]).join('・'))}</span>`,
     i.t==='w'?`<span>${KN[i.k]}</span><span>${i.y}年登録</span>`:`<span>世界ジオパーク</span><span>${i.y}年認定</span>`,
     i.sel?'<span>精選物件</span>':'',i.cl?'<span>文化的景観</span>':'',i.dg?'<span class="dg">危機遺産</span>':'',i.tb?'<span>国境を越える物件</span>':''].join('');
   let h=`<h2 id="sh-t">${esc(i.ja)}</h2><p class="en">${esc(i.en)}</p><div class="meta">${meta}</div>`;
+  if(i.ph)h+=`<div class="gal">${i.ph.map(([src,f,hh,a,l])=>{const fp='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.replace(/ /g,'_'));
+    return `<figure><div class="ph" style="aspect-ratio:960/${Math.min(Math.max(hh,300),760)}"><img src="${src}" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=960" alt="${esc(i.ja)}の写真" loading="lazy" decoding="async"><a class="phx" href="${fp}" target="_blank" rel="noopener">写真をWikimedia Commonsで見る ↗</a></div>
+    <figcaption>写真：${a?esc(a)+'、':''}${esc(l)}（<a href="${fp}" target="_blank" rel="noopener">Wikimedia Commons</a>）</figcaption></figure>`;}).join('')}</div>${i.ph.length>1?'<p class="small muted gh">横にスクロールすると、ほかの写真が見られます。</p>':''}`;
   if(i.s)h+=`<p class="lead2">${esc(i.s)}</p>`;
   const tl=[...(i.e||'')].map(k=>ERA[k]).concat([...(i.ty||'')].map(k=>TYP[k])).filter(Boolean);
   if(tl.length)h+=`<div class="tg">${tl.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
   if(i.b){h+=`<h3>解説</h3><div class="body">${i.b.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div><h3>見どころ</h3><ul class="pts">${i.pt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
     h+=`<div class="tg" style="margin-top:10px">${i.th.map(k=>TH[k]?`<a href="#themes" data-th="${k}">テーマ：${esc(TH[k][0])}</a>`:'').join('')}</div>`;
-    h+=`<p class="wait" style="margin-top:12px">写真・行き方・公式観光サイトは準備中です。</p>`;}
+    if(i.ac){const a=i.ac,[tl2,tn2]=a.to||[i.lat,i.lon];
+      h+=`<h3>行き方（目安）</h3><p class="acc">${a.f?`<b>${esc(a.f)}から：</b>`:''}${esc(a.r)}</p><div class="links">`+
+        (a.o?`<a href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(a.o)}&destination=${tl2}%2C${tn2}&travelmode=transit" target="_blank" rel="noopener">Googleマップで経路を調べる ↗</a>`:'')+
+        `<a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${tl2}%2C${tn2}" target="_blank" rel="noopener">ストリートビューで見る ↗</a></div>`+
+        (a.o?`<p class="small muted" style="margin-top:6px">所要時間は${DATA.asof}につくった目安です。季節・曜日・運行状況で変わるので、出かける前に最新の時刻表を確かめましょう。</p>`:'');}
+    if(i.c.some(c=>c==='ua'||c==='by'))h+=`<p class="note">ウクライナ・ベラルーシへの渡航については、外務省の<a href="${DATA.ex.mofa}" target="_blank" rel="noopener">海外安全ホームページ ↗</a>で最新の危険情報を必ず確認してください。</p>`;
+  }
   if(i.t==='w')h+=`<h3>登録基準</h3><ul class="crl">${i.cr.map(c=>`<li><b>(${RN[c]})</b>${CR[c]}</li>`).join('')}</ul>`;
   if(i.ap)h+=`<p class="small muted">地図の位置は、地域のおおよその中心です。</p>`;
   if(near.length)h+=`<h3>近くの世界遺産とジオパーク（60km以内）</h3><div class="near">${near.map(([j,d])=>`<button data-key="${j.key}">${j.t==='w'?`<i class="mk" style="background:${KC[j.k]}"></i>`:'<i class="mk g" style="background:var(--cG)"></i>'}${esc(j.ja)}<small>約${Math.round(d)}km</small></button>`).join('')}</div>`;
   const gm=`https://www.google.com/maps/search/?api=1&query=${i.lat}%2C${i.lon}`;
   const links=[i.t==='w'?`<a href="https://whc.unesco.org/en/list/${i.id}" target="_blank" rel="noopener">ユネスコの公式ページ ↗</a>`:`<a href="https://www.unesco.org/en/iggp/geoparks/list" target="_blank" rel="noopener">ユネスコの世界ジオパーク一覧 ↗</a>`,
     i.w?`<a href="https://ja.wikipedia.org/wiki/${encodeURIComponent(i.w.split('#')[0])}" target="_blank" rel="noopener">Wikipedia（日本語）↗</a>`:'',
+    i.of?`<a href="${i.of}" target="_blank" rel="noopener">${esc(ofLabel(i))} ↗</a>`:'',
     `<a href="${gm}" target="_blank" rel="noopener">Googleマップで見る ↗</a>`,
+    ...(i.sel?[...new Set(i.c)].filter(c=>DATA.nat[c]).slice(0,3).map(c=>`<a href="${DATA.nat[c][1]}" target="_blank" rel="noopener">${esc(DATA.nat[c][0])}${/\/ja/.test(DATA.nat[c][1])?'（日本語）':''} ↗</a>`):[]),
     (i.th||[]).includes('e89')?`<a href="https://ma-jin-kun.github.io/euro1989/" target="_blank" rel="noopener">1989年の教材へ ↗</a>`:''];
   h+=`<h3>関連リンク</h3><div class="links">${links.join('')}</div>`;
-  $('.ct',sheet).innerHTML=h;sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');$('.pn',sheet).scrollTop=0;$('.x',sheet).focus();hiPin(key);}
+  $('.ct',sheet).innerHTML=h;
+  $$('.gal img',sheet).forEach(im=>{im.addEventListener('error',()=>{if(im.dataset.alt&&!im.dataset.tried){im.dataset.tried=1;im.src=im.dataset.alt;}else{im.closest('.ph').classList.add('nop');}});});sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');$('.pn',sheet).scrollTop=0;$('.x',sheet).focus();hiPin(key);}
 function closeSheet(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');hiPin(null);}
 $('.bk',sheet).onclick=closeSheet;$('.x',sheet).onclick=closeSheet;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet();});
